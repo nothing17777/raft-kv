@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: make -j4 test CXX=clang++ JOBS=4
+      - name: Test with AddressSanitizer and UndefinedBehaviorSanitizer
+        run: make -j4 sanitize CXX=clang++ JOBS=4

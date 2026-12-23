@@ -1,0 +1,5 @@
+build/
+build-san/
+data/
+*.o
+.DS_Store
