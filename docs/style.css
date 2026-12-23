@@ -1,28 +1,25 @@
 :root {
-  --bg: #f7f7f5; --panel: #fff; --text: #1d1f23; --muted: #676c75; --line: #d5d7dc;
+  --bg: #fff; --panel: #fff; --text: #1d1f23; --muted: #676c75; --line: #d5d7dc;
   --leader: #178a4c; --candidate: #c77c00; --follower: #4a6785; --crashed: #9a9da3;
   --vote: #8b45c4; --append: #1f6fd1; --reply: #7ba9de; --snapshot: #d9691a; --lost: #d23b3b;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #14161a; --panel: #1d2026; --text: #e8e9ec; --muted: #9aa0aa; --line: #363a43; }
-}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
-main { max-width: 900px; margin: 0 auto; padding: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
 h1 { margin: 0; font-size: 1.5rem; }
 h2 { font-size: 1rem; margin: 20px 0 6px; }
 .lead { margin: 4px 0; }
 .meta, .hint { color: var(--muted); font-size: .85rem; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 button, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
-  border-radius: 6px; padding: 8px 12px; min-height: 40px; }
-button.primary { background: var(--append); border-color: var(--append); color: #fff; min-width: 76px; }
+  border-radius: 2px; padding: 8px 12px; min-height: 40px; }
+button.primary { background: var(--text); border-color: var(--text); color: #fff; min-width: 76px; }
 .scrub { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
 .scrub input { flex: 1; min-width: 0; height: 32px; }
 .scrub output { font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
 .columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
 @media (max-width: 640px) { .columns { grid-template-columns: minmax(0, 1fr); } }
-svg { width: 100%; height: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+svg { width: 100%; height: auto; background: var(--panel); }
 .link { stroke: var(--line); stroke-width: 1.5; }
 .link.cut { stroke: var(--lost); stroke-dasharray: 3 7; opacity: .55; }
 .node circle { stroke-width: 4; fill: var(--panel); }

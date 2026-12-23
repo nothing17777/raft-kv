@@ -27,7 +27,7 @@ class WalStorage : public Storage {
   std::string path() const { return dir_ + "/wal"; }
 
   std::string dir_;
-  bool full_sync_;
+  [[maybe_unused]] bool full_sync_;  // only macOS has a weaker sync to choose
   Persistent recovered_;
   int fd_ = -1;
   int lock_fd_ = -1;

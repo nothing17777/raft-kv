@@ -31,7 +31,7 @@ function load(data) {
   $('meta').textContent = `Seed ${data.seed}: ${data.nodes} nodes, ${data.frames.length} ticks, ` +
     `${data.messages.length} messages. ` +
     (data.violation ? `Safety check failed: ${data.violation}` : 'All safety checks passed.');
-  seek(0);
+  seek(Math.min(330, trace.frames.length - 1));
 }
 
 function svg(name, attributes, text) {
