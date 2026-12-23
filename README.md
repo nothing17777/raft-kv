@@ -3,9 +3,9 @@
 A replicated key-value store in C++20. The Raft consensus algorithm is implemented from scratch
 and tested with a deterministic, fault-injecting simulator. No third-party dependencies.
 
-**[Watch a replay](https://nothing17777.github.io/raft-kv/)**
+**[Try to break it in your browser](https://nothing17777.github.io/raft-kv/)**
 
-![Five nodes exchanging messages in the replay page](docs/img/replay.png)
+![A live five-server cluster with one server crashed and a new leader in charge](docs/img/share.png)
 
 - **Raft core as a pure state machine**: leader election, log replication, persistence, log
   compaction with InstallSnapshot, and fast backup over conflicting log terms.
@@ -15,7 +15,11 @@ and tested with a deterministic, fault-injecting simulator. No third-party depen
   partitions, crashes and client traffic. Safety properties are checked after every step and
   client histories are checked for linearizability.
 - **Real network mode**: a TCP server with a checksummed, fsynced write-ahead log, and a CLI.
-- **[Replay page](https://nothing17777.github.io/raft-kv/)**: plays back a trace recorded by the simulator.
+- **[Live cluster](https://nothing17777.github.io/raft-kv/)**: crash servers and cut wires in the page. It runs a
+  JavaScript port of the Raft core (`docs/raft.js`) without disk, snapshots or reads. Its own test
+  (`node --test tests/web_test.mjs`) runs 600 sabotaged clusters with no confirmed write lost, and checks
+  that writes are lost when the voting rule is switched off.
+- **[Replay page](https://nothing17777.github.io/raft-kv/replay.html)**: plays back a trace recorded by the C++ simulator.
 
 ## Quick start
 
@@ -53,7 +57,7 @@ build/raftsim --seed 1 --count 2000 --bug forget-vote
 python3 -m http.server -b 127.0.0.1 -d docs 8000    # then open http://127.0.0.1:8000
 ```
 
-To publish the replay page with GitHub Pages, serve the `docs/` folder of the main branch.
+To publish the pages with GitHub Pages, serve the `docs/` folder of the main branch.
 
 ## Architecture
 

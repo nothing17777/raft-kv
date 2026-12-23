@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>raft-kv: replay of a simulated cluster</title>
+  <link rel="stylesheet" href="replay.css">
+</head>
+<body>
+  <main>
+    <p><a href="./">Back to the live cluster</a></p>
+    <h1>raft-kv replay</h1>
+    <p class="lead">A Raft cluster under message loss, delay, partitions and crashes. Everything shown was
+      recorded by the project's C++ simulator; this page only draws it.</p>
+    <p id="meta" class="meta">Loading trace&hellip;</p>
+
+    <div class="controls">
+      <button id="back" aria-label="Step back one tick">&#9664;&#xFE0E;|</button>
+      <button id="play" class="primary">Play</button>
+      <button id="forward" aria-label="Step forward one tick">|&#9654;&#xFE0E;</button>
+      <button id="next">Next fault or election</button>
+      <label>Speed
+        <select id="speed">
+          <option value="1">1 tick/s</option>
+          <option value="4" selected>4 ticks/s</option>
+          <option value="12">12 ticks/s</option>
+          <option value="40">40 ticks/s</option>
+        </select>
+      </label>
+    </div>
+    <div class="scrub">
+      <input id="time" type="range" min="0" max="0" value="0" step="1" aria-label="Simulation time">
+      <output id="clock">tick 0</output>
+    </div>
+
+    <div class="columns">
+      <section>
+        <svg id="cluster" viewBox="0 0 360 340" role="img" aria-label="Cluster nodes and messages in flight"></svg>
+        <ul class="legend">
+          <li><i class="dot leader"></i>leader</li>
+          <li><i class="dot candidate"></i>candidate</li>
+          <li><i class="dot follower"></i>follower</li>
+          <li><i class="dot crashed"></i>crashed</li>
+          <li><i class="msg vote"></i>vote</li>
+          <li><i class="msg append"></i>append / heartbeat</li>
+          <li><i class="msg reply"></i>reply</li>
+          <li><i class="msg snapshot"></i>snapshot</li>
+          <li><i class="msg lost"></i>will be lost</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Events</h2>
+        <ol id="events" class="events"></ol>
+      </section>
+    </div>
+
+    <h2>Replicated logs</h2>
+    <p class="hint">Each cell is a log entry, numbered by the term that created it. Solid cells are
+      committed, outlined ones are not yet. Tap a cell to see its command.</p>
+    <div class="scroll"><table id="logs"></table></div>
+    <p id="detail" class="detail" aria-live="polite">&nbsp;</p>
+
+    <p class="hint">Load another trace made with <code>raftsim --seed N --trace file.json</code>:
+      <input id="file" type="file" accept=".json,application/json"></p>
+  </main>
+  <script src="replay.js"></script>
+</body>
+</html>

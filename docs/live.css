@@ -1,0 +1,18 @@
+.code{padding:14px 0}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pairs button{padding:8px 4px}
+#status{font-size:18px;font-weight:600;min-height:27px}
+#cluster{display:block;width:100%;background:#0f1216;user-select:none;-webkit-user-select:none}
+#cluster .hit{stroke:transparent;stroke-width:20;cursor:pointer}#cluster .wire{stroke:#47505e;stroke-width:2;pointer-events:none}
+#cluster .link:hover .wire,#cluster .link:focus-visible .wire{stroke:#fff}#cluster .link.cut .wire{stroke:#ff5a4a;stroke-dasharray:4 9}#cluster .link{outline:none}
+#cluster .server{cursor:pointer;outline:none}#cluster .server circle{fill:#1d232c;stroke:#8d97a6;stroke-width:3}
+#cluster .server:hover circle,#cluster .server:focus-visible circle{stroke-width:6}
+#cluster .leader circle{fill:#0b7a4b;stroke:#7ff0b6}#cluster .candidate circle{fill:#8a5a00;stroke:#ffd640}#cluster .down circle{fill:#2a1513;stroke:#ff5a4a;stroke-dasharray:5 6}
+#cluster text{fill:#fff;text-anchor:middle;font-size:15px;font-weight:600;pointer-events:none}#cluster text+text{font-size:12px;font-weight:400;fill:#c9d0da}
+#cluster .dot{pointer-events:none}
+#logs{display:grid;gap:5px;padding-top:4px}.log{display:grid;grid-template-columns:74px 1fr;align-items:center;font-size:13px}.log.down{opacity:.4}
+.log div{display:grid;grid-template-columns:repeat(30,1fr);gap:3px}.log i{aspect-ratio:1;border:2px solid var(--c);background:var(--c)}.log i.wait{background:none}.log i.lost{background:var(--bad);border-color:var(--bad)}.log i.none{border-color:var(--wash);background:none}
+.bad-news dd{color:var(--bad)}#n-ok{color:var(--good)}
+aside .check{display:flex!important;gap:10px;align-items:start;cursor:pointer}.check input{flex:none;margin:3px 0 0;width:17px;height:17px;accent-color:var(--blue)}.check small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#chaos[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+@media(max-width:900px){.log{grid-template-columns:62px 1fr}.log div{gap:2px}.log i{border-width:1.5px}#cluster text{font-size:19px}#cluster text+text{font-size:15px}}
+/* On phones the result line stays in sight while the controls are used. */
+@media(max-width:900px){header{position:static}.bench{display:flex;flex-direction:column;align-items:stretch;gap:14px}.view{display:contents}#status{position:sticky;top:0;z-index:3;padding:8px 0;background:#fff}}

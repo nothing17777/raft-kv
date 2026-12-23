@@ -6,7 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Build and test
         run: make -j4 test CXX=clang++ JOBS=4
       - name: Test with AddressSanitizer and UndefinedBehaviorSanitizer
         run: make -j4 sanitize CXX=clang++ JOBS=4
+      - name: Test the live page's cluster
+        run: node --test tests/web_test.mjs
